@@ -290,6 +290,14 @@ export default function MembershipForm() {
       const { error } = await supabase.from('adherents').insert(payload);
       if (error) throw new Error(error.message);
 
+      const storedMembers = window.localStorage.getItem('sylad-members');
+      const parsedMembers = storedMembers ? (JSON.parse(storedMembers) as Adherent[]) : [];
+      const nextMembers = [
+        { ...payload, id: crypto.randomUUID?.() ?? `${Date.now()}` },
+        ...parsedMembers.filter((member) => member.email !== payload.email),
+      ].slice(0, 100);
+      window.localStorage.setItem('sylad-members', JSON.stringify(nextMembers));
+
       setStep(3);
     } catch (err: unknown) {
       setSubmitError(

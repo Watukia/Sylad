@@ -13,6 +13,7 @@ const navLinks = [
   { label: 'Nos Services', href: '/services' },
   { label: 'Contribution', href: '/contribution' },
   { label: 'Contact', href: '/contact' },
+  { label: 'Admin', href: '/admin' },
 ];
 
 export default function Header() {
