@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 220 68% 32%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 220 68% 32%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* SYLAD Brand Colors */
+:root {
+  --sylad-blue: #1B3A8C;
+  --sylad-blue-dark: #0D1F4E;
+  --sylad-blue-light: #3B7DD8;
+  --sylad-blue-pale: #EBF2FF;
+  --sylad-red: #CC2222;
+  --sylad-red-light: #E53E3E;
+  --sylad-red-pale: #FFF5F5;
+  --sylad-gold: #F5A623;
+  --sylad-gold-dark: #C67F0A;
+  --sylad-gold-pale: #FFFBEB;
+  --sylad-gray-50: #F8FAFC;
+  --sylad-gray-100: #F1F5F9;
+  --sylad-gray-200: #E2E8F0;
+  --sylad-gray-600: #475569;
+  --sylad-gray-900: #0F172A;
+}
+
+/* Smooth scrolling & scroll offset for fixed header */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.6s ease forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sylad-gray-100);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sylad-blue);
+  border-radius: 3px;
+}
+
+/* Step indicator line */
+.step-line {
+  height: 2px;
+  background: var(--sylad-blue-pale);
+  flex: 1;
+  transition: background 0.3s ease;
+}
+.step-line.active {
+  background: var(--sylad-blue);
+}
+
+/* File upload drag area */
+.drop-zone {
+  border: 2px dashed var(--sylad-gray-200);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.drop-zone:hover,
+.drop-zone.drag-over {
+  border-color: var(--sylad-blue);
+  background: var(--sylad-blue-pale);
+}
